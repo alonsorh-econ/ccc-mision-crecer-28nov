@@ -1053,7 +1053,7 @@ function sala() {
   box.classList.add('sala');
   const pt = box.querySelector('.portada'), dato = box.querySelector('.sala-dato') || box.appendChild(Object.assign(document.createElement('div'), { className: 'sala-dato' }));
   const yo = ++salaVuelta;
-  const pasos = [{ logos: true, ms: 10000 }].concat(SALA_DATOS.map(d => ({ ...d, ms: 9000 })));
+  const pasos = [{ logos: true, ms: 10000 }].concat(SALA_DATOS.filter(d => SECTORES.some(x => x.id === (d.vista || d.id))).map(d => ({ ...d, ms: 9000 })));
   let k = 0;
   (function paso() {
     if (!introOn || yo !== salaVuelta) { if (yo === salaVuelta) salaAct = null; return; }
